@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Prime denominators of ratios of consecutive products},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-686-block-ratios}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 686\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Ratios of consecutive products}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\T}{\mathbb{T}}
+\newtheorem{prop}{Proposition}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.02}\setlength{\parskip}{2pt plus 1pt}
+\newcommand{\eu}{\mathcal E}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\vg}{\mathcal G}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} Prime denominators of ratios\\[3pt]
+of consecutive products\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[4pt]
+{\small\href{\repo}{github.com/Javilop/erdos-686-block-ratios}}
+\end{center}
+\begin{abstract}
+Let two disjoint blocks of $k$ consecutive positive integers start at $n+1$ and
+$m+1$, in that order. Suppose $m$ is at most a fixed power of $k$ and $n$ is
+at least a fixed positive power of $k$. With $X=\min(n,k)$, we find
+$\gg X/\log X$ primes of order $X$ that occur exactly once in the reduced
+denominator of the ratio of the two products. When $n$ is small compared
+with $k$, the argument controls the carries at several powers of the same
+prime. As a consequence, for each fixed $\epsilon>0$ and all sufficiently large $M$,
+$\binom{M+s}{s}$ cannot divide $\binom{2M}{M}$ at any shift
+$M^\epsilon\le s\le M-2$. We also give
+a lower bound for integer block ratios in a superpolynomial range.
+\end{abstract}
+
+\section{Results}
+
+For integers $k\ge2$, $n\ge0$ and $m\ge n+k$ put
+\[
+ P_k(u)=\prod_{i=1}^{k}(u+i),\qquad R=R_k(n,m)=\frac{P_k(m)}{P_k(n)}
+ =\frac{\binom{m+k}{k}}{\binom{n+k}{k}},\qquad D=\den R .
+\]
+Here $D$ is the positive denominator after reduction. Erd\H os problem
+\href{https://www.erdosproblems.com/686}{\#686} asks whether every integer
+$N\ge2$ occurs as $R$. Our results restrict the parameters of a representation.
+Logarithms are natural. Constants in order estimates may depend on fixed parameters.
+
+\begin{theorem}\label{t:main}
+Fix $\delta,C>0$. For all sufficiently large $k$, if $k^\delta\le n$
+and $m\le k^C$, then, writing $X=\min(n,k)$,
+\[
+ \#\{p\text{ prime}:\ cX\le p\le c^{-1}X,\ v_p(R)=-1\}
+ \ \ge\ cX/\log X
+\]
+for a constant $c=c(\delta,C)>0$. In particular $\log D\gg_{\delta,C} X$.
+\end{theorem}
+
+Here is a second way to read the theorem. Fix $0<\alpha\le1$,
+$\delta>0$. For $T$ sufficiently large and $a,b$ positive integers with
+$\max(a,b)\le T-T^\alpha$ and $s=a+b-T\ge T^\delta$, one has
+\[
+  \log\den\left(\frac{T!\,s!}{a!\,b!}\right)
+    \gg_{\alpha,\delta}\min(s,T-\max(a,b)).
+\]
+Indeed, order $a\ge b$ and put $k=T-a$, $m=a$, $n=s$.
+Then $n+k=b\le m$, $m\le k^{1/\alpha}$ and $n\ge k^\delta$.
+This is the factorial ratio considered in \cite[p.~91]{EGRS}.
+
+Taking $M=n+k$ and $m=k+2n$, we have
+\begin{equation}\label{eq:center}
+ R_{M-s}(s,M+s)=\binom{2M}{M}\bigg/\binom{M+s}{s}\qquad(s=n).
+\end{equation}
+This connects a question about two short blocks to a shift of the middle
+binomial coefficient. A separate elementary argument handles $M-s$ small.
+
+
+\begin{cor}\label{co:central}
+For each $\epsilon>0$ and all sufficiently large $M$,
+\[
+ M^\epsilon\le s\le M-2 \quad\Longrightarrow\quad
+ \binom{M+s}{s}\nmid\binom{2M}{M}.
+\]
+The ratio at $s=M-1$ is $2$.
+\end{cor}
+
+There is also a useful statement when the two blocks are very far from
+the origin. For $k\ge3$ set
+\[
+ H(k)=\exp\!\left(c_0\frac{(\log k)^{3/2}}{\sqrt{\log\log k}}\right)
+\]
+for a sufficiently small absolute $c_0>0$.
+
+\begin{theorem}\label{t:height}
+For every $\eta>0$, if $n\ge\eta k$ and $m\le H(k)$, then
+$\log D\gg_{\eta} k$ for all sufficiently large $k$.
+\end{theorem}
+
+\begin{cor}\label{co:loss}
+For each $\epsilon>0$ and all sufficiently large $k$, if $R$ is an integer,
+$m\le H(k)$ and $R\le 4^k$, then
+\[
+ n\le m-k\le k^\epsilon,\qquad \log R>k\log 4-k^\epsilon.
+\]
+Thus an integer $2\le N\le 4^k\exp(-k^\epsilon)$ represented with
+length $k$ requires $m>H(k)$ and $m-n>H(k)/(1+k/\log 2)$.
+\end{cor}
+
+\subsection*{Related results and the small scale}
+
+Erd\H os and Straus \cite[Theorem 2.1]{ES} excluded divisibility for sufficiently large $n$ when $k$ is
+at least a fixed multiple of $n$ and $m$ is at most a fixed multiple of $n$.
+Their Section 3 uses a large prime in a shorter interval once a small
+multiplier is available. We use this idea in Section~\ref{s:rays}.
+For fixed $N$, Yu \cite{Yu} proved a superpolynomial lower bound for
+$m-n$. Jasper \cite{Jasper} obtained the range
+$\exp((\log k)^{3/2-\eta})$ and, for $n\ge k^2/3$ in that range,
+many primes separating the blocks in both directions. The approach
+for large starting points in Theorem~\ref{t:height} builds on this
+work. The use of Suzuki's estimate up to the scale $H(k)$ also
+appears in \cite{WS} for the related least common multiple problem.
+
+Our main concern is what happens on the other side of $n\asymp k$.
+For $k^\delta\le n=o(k)$, a prime $p\asymp n$ typically occurs in
+both blocks many times. A difference at the first power of $p$ may
+be undone at the second or a higher power. We choose the residues
+at all relevant powers together. In particular we allow the leading
+terms of $m/p^j$ and $k/p^j$ to be rationally related, with a different
+bounded displacement at each level.
+
+
+Corollary~\ref{co:central} gives a pointwise upper limit for the
+shifts in~\eqref{eq:center}. For comparison, Pomerance
+\cite[Theorem 2]{Pomerance} proves divisibility simultaneously for
+$1\le s\le\exp(0.8\sqrt{\log M})$ on a set of $M$ of density one.
+See also Sothanaphan \cite[Corollary 1]{Nat} for constants below
+$\sqrt{\log 2}$. These results concern a different range and allow
+exceptions in $M$. Our argument excludes even a single successful shift
+in the indicated interval for every sufficiently large $M$.
+The restriction $s\le M-2$ simply records $k\ge2$.
+
+\section{Reciprocal powers at primes}\label{s:primes}
+
+We write $e(z)=\exp(2\pi i z)$ and $\fr{z}=z-\fl{z}$.
+The prime number theorem (PNT) is used with the classical remainder
+$O_A(X(\log X)^{-A})$ for each fixed $A>0$.
+The following form of cancellation includes mixtures of different
+reciprocal powers. We give the details to cover possible cancellations
+of derivatives. The proof follows the general method of \cite[Section 4]{Yu}.
+
+\begin{lemma}\label{l:mix}
+Let $0<\alpha<\beta$, $A>0$ and $d\ge1$ be fixed, with $d$ integral.
+If $c_j$ are real and $T=\max_{1\le j\le d}|c_j|\to\infty$,
+$T\le X^A$, then
+\[
+  \sum_{\alpha X<p\le\beta X}(\log p)\,
+  e\left(\sum_{j=1}^d c_j(X/p)^j\right)=o(X).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Integer sums.}
+For a smooth real phase $f$ on an interval $I\subset[M,2M]$, suppose
+$|f^{(l)}|\asymp W M^{-l}$ throughout $I$, for an integer $l\ge2$ and
+$1\le W\le M^{l/2}$. Then
+\begin{equation}\label{eq:deriv}
+ \left|\sum_{j\in I\cap\mathbb Z} e(f(j))\right|\ll_l M W^{-\sigma_l}
+\end{equation}
+for some $\sigma_l>0$, with dependence also on the comparison constants.
+For $l=2$ this follows from the second derivative estimate
+$O(\sqrt W+M/\sqrt W)$ \cite[Chapter 2]{GK}. For $l\ge3$ apply
+van der Corput's differencing inequality with
+$H=\fl{MW^{-1/l}}$. For $S$ the sum on the left,
+\[
+ \frac{|S|^2}{M^2}\ll \frac1H+
+ \frac{1}{HM}\sum_{h=1}^{H-1}
+ \left|\sum_{j\in I\cap(I-h)\cap\mathbb Z}
+ e(f(j+h)-f(j))\right|.
+\]
+This follows also by Cauchy--Schwarz on the sum of $H$ translates
+of the zero extension. Here $H\gg W^{1/l}$. Shifts below $HW^{-1/6}$
+cost $O(W^{-1/6})$ by the trivial estimate. For larger shifts put
+$W_h=Wh/M$. As $f^{(l)}$ has fixed sign, the derivative of order $l-1$
+of the difference has size $\asymp W_h M^{-(l-1)}$. We have
+$W^{1/2}\ll W_h\le W^{1-1/l}\le M^{(l-1)/2}$.
+Induction gives~\eqref{eq:deriv}, using the trivial bound for bounded $W$.
+
+
+Take $M\ge X^{1/5}$, $1\le W=\max|w_j|\ll X^A$ and
+$F(y)=\sum_{j=1}^d w_j y^{-j}$. Choose an integer $q>10(A+1)$.
+At each $y\in[1,2]$, at least one of the derivatives of $F$ of orders
+$q,\ldots,q+d-1$ has absolute value $\gg W$. Indeed, after removing
+signs, powers of $y$ and the rising factorials $(j)_q$ from the
+derivative matrix, the remaining matrix evaluates the monic polynomials
+$(j+q)_i$, $0\le i<d$, at $1,\ldots,d$. Its determinant is a nonzero
+Vandermonde determinant. Compactness makes the estimate uniform.
+All derivatives through $q+d$ are $O(W)$, so a fixed fine partition
+suffices to keep one such derivative large on each piece.
+For $f(x)=F(x/M)$, \eqref{eq:deriv} therefore gives the bound
+$O(MW^{-\sigma})$ on any subinterval for some fixed $0<\sigma<1$.
+This bound holds trivially for $0<W<1$ as well.
+
+\emph{Large coefficients.}
+Set $L=\log X$, and suppose first $T\ge L^B$ with $B>12/\sigma$.
+Use the following form of Vaughan's identity, with $U=X^{1/4}$, Dirichlet
+convolution, and $\mathbf{1}$ the constant function $1$:
+\[
+ \Lambda=\mu_{\le U}*\log-\mu_{\le U}*\Lambda_{\le U}*\mathbf{1}
+          +\Lambda_{\le U}+\mu_{>U}*(\Lambda_{>U}*\mathbf{1}).
+\]
+Here subscripts truncate a function to the indicated range. The identity
+follows by expanding the last term and using
+$\Lambda*\mathbf{1}=\log$, $\mu*\mathbf{1}=\mathbf{1}_{\{1\}}$.
+
+
+Write $uv$ for the summation variable. In either of the first two
+terms, group the small factors into $u\le \sqrt X$. The coefficients
+in $u$ are bounded by $1$ and $\sum_{a\mid u}\Lambda(a)=\log u$,
+respectively. For $v$ in a dyadic interval of scale $M\asymp X/u$,
+the coefficients of the phase in $M/v$ have maximum
+$\asymp T$. The integer sum bound, partial summation for the
+weight $\log v$ and the harmonic sum over $u$ give $O(XL^2T^{-\sigma})$.
+The third term vanishes for large $X$.
+
+For the last term take dyadic boxes $u\asymp M$, $v\asymp V$ with
+$MV\asymp X$, $M,V\ge X^{1/5}$. The first coefficient is bounded by
+$1$ and the second by $\log v$. Apply Cauchy--Schwarz in $u$,
+then expand the square in $v$. For $v\ne w$ in the second variable
+the new phase in $M/u$ has coefficients
+\[
+ c_j(X/M)^j(v^{-j}-w^{-j}),\qquad
+ \max_j |c_j(X/M)^j(v^{-j}-w^{-j})|\asymp T|v-w|/V .
+\]
+Both product restrictions cut the inner sum down to an interval.
+Applying the bound above and summing $|v-w|^{-\sigma}$ gives
+\[
+ |S_{\rm box}|^2\ll M^2V^2L^2(V^{-1}+T^{-\sigma}),
+\]
+where $V^{-1}$ accounts for $v=w$. The $O(L^2)$ boxes together give
+$o(X)$. Removing proper prime powers costs $O(\sqrt X L^2)$.
+
+
+\emph{Small coefficients.}
+For $T\le L^B$, PNT and partial summation replace the sum divided by
+$X$ by $\int_\alpha^\beta e(\sum c_j y^{-j})\,dy$ up to
+$O((1+T)L^{-B-2})$. On a subsequence take limits of all $c_j/T$.
+The limiting normalized phase is nonconstant with finitely many critical
+points. Off arbitrarily small neighborhoods of them the first derivative
+of the normalized phase stays bounded away from zero and its second
+derivative is bounded. Integration by parts gives $O(1/T)$ there.
+Every subsequence permits this extraction, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:high}
+For $0<\alpha<\beta$ fixed, if $|Q|/k\to\infty$ and
+$|Q|\le C H(k)$ for a fixed $C$, then
+\[
+  \sum_{\alpha k<p\le\beta k}(\log p)e(Q/p)=o(k).
+\]
+\end{lemma}
+\begin{proof}
+Use conjugation to take $Q>0$. For $Q\le k(\log k)^{24}$, apply
+Lemma~\ref{l:mix} with $X=k$, $c_1=Q/k$. Otherwise split the
+interval into a bounded number of pieces $(P,P']$, $P'\le2P$,
+$P\asymp k$. By Suzuki \cite[Lemma 7]{Suzuki}, with parameter $8$,
+\[
+ \left|\sum_{P<p\le P'}e(Q/p)\right|\ll
+ \left(P(\log Q)^{-8}+P^{3/2}Q^{-1/2}\right)(\log Q)^5
+\]
+provided $P\ge \exp(B(\log Q)^{2/3}(\log\log Q)^{1/3})$, for
+some fixed $B\ge1$.
+
+Take $c_0=(2B)^{-3/2}$. The upper limit of the exponent in this
+condition divided by $\log k$ is at most $(3/2)^{1/3}/2<1$. The first
+term of the bound is $O(k(\log k)^{-3})$. The second is
+$O(k(\log k)^{-7})$, since $Q^{-1/2}(\log Q)^5$ decreases
+for sufficiently large $Q$. Partial summation proves the assertion.
+\end{proof}
+
+\section{The scale of the length}\label{s:long}
+
+At prime powers put
+\[
+  C_j(u)=\ind_{\fr{k/p^j}+\fr{u/p^j}\ge1}.
+\]
+Counting multiples, or using Kummer's theorem, gives the identity
+\begin{equation}\label{eq:carry}
+ v_p(R)=\sum_{j\ge1}\big(C_j(m)-C_j(n)\big).
+\end{equation}
+All $j$ with $p^j>m+k$ contribute zero.
+
+We use a common compactness argument for both theorems. If a positive
+constant as in Theorem~\ref{t:main} did not exist, we could choose
+$k_i\to\infty$ with fewer than $X_i/(i\log X_i)$ qualifying primes in
+$[X_i/i,iX_i]$. It suffices to find on a subsequence a fixed interval
+of positive multiples of $X_i$ carrying total prime weight
+$\sum\log p\gg X_i$ with the required valuation. The same argument
+for Theorem~\ref{t:height} takes $X_i=k_i$ and only asks for
+$v_p(R)\le-1$. We suppress the index $i$.
+
+
+\begin{proof}[Proof of Theorem~\ref{t:height}]
+Pass to limits $n/k\to x\in[\eta,\infty]$ and $m/k\to y\in[x+1,\infty]$.
+For primes in a fixed compact subinterval of $u=p/k>0$, use weights
+$(\log p)/k$. Their limiting measure is $du$ by PNT. If $|F|/k\to\infty$
+and $|F|\ll H(k)$, the joint limit of $u$ and $\fr{F/p}$ is Lebesgue
+measure times uniform measure on $\T=\mathbb R/\mathbb Z$.
+Indeed Lemma~\ref{l:high} applies to each fixed nonzero integer multiple
+on each subinterval. Approximation by trigonometric polynomials gives
+the assertion, including sets with boundary of measure zero.
+
+\emph{Both limits finite.}
+For $t=k/p$ define
+\[
+ G(t)=\fl{(y+1)t}-\fl{yt}-\fl{(x+1)t}+\fl{xt}.
+\]
+Just to the right of $1/(y+1)$ we have $G(t)=1$ with none of the
+arguments integral. Fix such a $t$. Then $G(-t)=-1$. There are arbitrarily
+large integers $T$ for which $Tx,Ty$ are simultaneously as close to integers
+as desired, by simultaneous Dirichlet approximation (or common multiples
+in the periodic case). Thus $G(T-t)=-1$: the large integer parts added
+to each pair of floors cancel in the difference of the two increments.
+This persists on a small closed interval of positive length around
+$T-t$, also with $x,y$ replaced by $n/k,m/k$. On that interval $p^2>m+k$
+eventually, so $v_p(R)=-1$.
+
+
+\emph{Only $x$ finite.}
+Take $u$ in a compact interval of positive length contained in
+$(\max(1,x),1+x)$. The lower block then contains exactly one multiple
+of $p$, and $p^2>n+k$. The upper block contains none when
+$0<\fr{m/p}<1-1/u$, giving positive limiting weight.
+
+\emph{Both limits infinite.}
+Use $2<u<3$ and put $I_u=[1-1/u,1)$ on the circle. Write $a,b$
+for the indicators that $\fr{n/p},\fr{m/p}$ belong to $I_u$.
+Endpoints have limiting measure zero. These indicators
+record the presence of a multiple in the respective blocks. For
+$(m-n)/k\to\lambda<\infty$ we have $\lambda\ge1$.
+The limiting upper phase is the lower phase shifted by $\lambda/u$.
+For almost every $u$ this is a nontrivial shift of a proper arc, so
+$a=1,b=0$ has positive limiting weight.
+
+Otherwise pass to $(m-n)/k\to\infty$. Let $\langle\cdot\rangle$ denote
+the weighted sum over these primes. Marginal equidistribution gives
+$\langle a-b\rangle\to0$, whereas
+\[
+ \langle e(n/p)a\rangle\ \longrightarrow\
+ \int_2^3\int_{1-1/u}^{1} e(z)\,dz\,du\ne0
+\]
+by the sign of the imaginary part. On the other hand
+$\langle e(n/p)b\rangle\to0$.
+
+Indeed approximate $\ind_{I_u}(z)$ in
+$L^1(du\,dz)$ by trigonometric polynomials in $z$ with continuous
+coefficients in $u$. The mean absolute error at $z=\fr{m/p}$ converges
+to the integral error by marginal equidistribution. Each frequency
+$n+jm$, $j\in\mathbb Z$ fixed, has $|n+jm|/k\to\infty$ and is
+$O_j(H(k))$, so Lemma~\ref{l:high} applies. Thus
+$\liminf\langle|a-b|\rangle>0$, and twice the weight of $a=1,b=0$
+equals $\langle |a-b|+a-b\rangle$. These primes divide only the lower
+product. This proves the theorem.
+\end{proof}
+
+\paragraph{Exact exponent at polynomial height.}
+In the proof above the lower block contains no multiple of $p^2$
+automatically when $x$ is finite. For $x=\infty$ and $m\le k^C$,
+pass to a limit of $n/k^2$. If the limit is zero, the same size
+argument works. If it is finite positive, omit small neighborhoods
+of the finitely many $u\in[2,3]$ where the limit divided by $u^2$ is
+integral. Their total weight can be made smaller than half our positive
+lower bound. Elsewhere $\fr{n/p^2}$ stays away from $1$.
+
+If $n/k^2\to\infty$, restrict throughout the infinite-$x$ argument
+to $1/4<\fr{n/p^2}<1/2$. This multiplies all limiting integrals there
+by $1/4$. For the marginal distributions and the mixed averages,
+a nonzero Fourier frequency $h$ in this extra coordinate contributes
+a coefficient $hn/k^2$ of $(k/p)^2$ tending to infinity in modulus.
+Lemma~\ref{l:mix} applies regardless of the linear coefficient.
+Frequencies with $h=0$ give the previous integrals. The cut is
+legitimate by approximation, since the limiting marginal has no mass
+at its endpoints. In every case $k/p^2=o(1)$ now excludes a lower
+multiple of $p^2$. This proves Theorem~\ref{t:main} along all
+subsequences with $\lim n/k>0$, since then $X\asymp k$.
+
+\section{Several powers of the same prime}\label{s:small}
+
+We prove the remaining case $X=n=o(k)$. Put $t=n/p$ and
+\[
+  K_j=k/n^j,\quad M_j=m/n^j,\qquad
+  x_j=\fr{K_j t^j},\quad y_j=\fr{M_j t^j}.
+\]
+Fix an integer $d>C/\delta+1$, so for $t$ in a fixed compact subinterval
+of $(0,\infty)$ all powers after the $d$th exceed $m+k$ eventually.
+We will arrange one carry below at $p$ and none at any higher power,
+and no carry above at any power.
+
+
+\subsection*{Limit law}
+Take a subsequence on which $m/k\to\rho\in[1,\infty]$ and all
+$K_j,M_j$ have limits in $[0,\infty]$. If $\rho=u/v$ is finite
+rational in lowest terms, take limits
+$\lambda_j=\lim(vM_j-uK_j)$ in the extended real line as well.
+
+Consider the prime weights $(\log p)/n$ on any compact interval
+of positive $t$. The limiting measure of $t$ is $dt/t^2$.
+Conditional on $t$, the pairs $(x_j,y_j)$ are independent across
+levels in the limiting law. Within a level we have these rules:
+\begin{enumerate}
+\item Each finite coefficient limit $B$ gives the deterministic
+coordinate $\fr{Bt^j}$. If only $M_j$ diverges, $y_j$ is uniform.
+\item If both coefficients diverge, the pair is uniform on $\T^2$,
+except when $\rho=u/v$ and $\lambda_j$ is finite. In that case the
+pair has the law
+\begin{equation}\label{eq:res}
+ \big(\fr{v\theta},\fr{u\theta+\lambda_j t^j/v}\big),
+ \qquad \theta\text{ uniform on }\T .
+\end{equation}
+\end{enumerate}
+
+Indeed a character with integral frequencies $(h_j,g_j)$ has phase
+$\sum_j(h_jK_j+g_jM_j)t^j$. If any coefficient diverges in modulus,
+Lemma~\ref{l:mix} applies with $X=n$ since $m\le n^{C/\delta}$.
+
+If both $K_j,M_j$ diverge, a nonzero frequency pair has bounded
+coefficient only in the exceptional case, with $(h_j,g_j)$ a multiple
+of $(-u,v)$. This follows by division by $K_j$ (by $M_j$ if
+$\rho=\infty$). The limiting character then agrees with
+\eqref{eq:res}. If all coefficients converge, PNT gives the integral
+of the limiting character against $dt/t^2$. These tests on arbitrary
+subintervals give the asserted law by trigonometric approximation.
+
+\subsection*{Avoiding upper carries}
+The elementary choice below applies to both a rapidly varying pair
+on a line and a deterministic pair at the largest relevant power.
+
+\begin{lemma}\label{l:two}
+For $b\ge1$ and any $z\in\mathbb R$ one can take
+\[
+  x\in\left\{\frac1{8b},\frac3{8b}\right\},
+  \qquad y=\fr{bx+z},\qquad 0<y<1-x .
+\]
+\end{lemma}
+\begin{proof}
+Use the first choice if $0<\fr{1/8+z}\le3/4$. Otherwise
+the second gives $0<y\le1/4$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+Let $\eta=1/(16\rho)$ if $\rho$ is finite and $\eta=1/16$ otherwise.
+We choose $t$ just below a large positive integer $a$, in
+$(a-\eta,a)$. At every level where both coefficients diverge,
+take $x_j=y_j=1/4$ if the pair is free. In~\eqref{eq:res} apply
+Lemma~\ref{l:two} with $b=\rho$, $z=\lambda_jt^j/v$ and
+$\theta=x/v$. These choices give $x_j+y_j<1$ and $x_j>\eta$,
+for any such $t$. In particular the first level, where both coefficients
+diverge, satisfies $x_1+\fr{t}>1$.
+
+It remains to select $t$ for the other levels. If at some level $s$ both
+limits are positive and finite, then $s\ge2$, $\rho<\infty$ and
+these limits are $B,\rho B$ for some $B>0$. All lower levels
+diverge in both coordinates, and all higher ones tend to zero.
+Choose $a$ so large that $Bt^s$ traverses an interval of length
+greater than $2$ on $(a-\eta,a)$. This interval contains $[j,j+1]$
+for an integer $j$. Take $Bt^s=j+x$ using
+Lemma~\ref{l:two} with $b=\rho$ and $z=\rho j$. This gives two
+interior fractional parts with sum less than one, even if the limiting
+coefficients are integers.
+
+
+If no such level exists, avoid the finitely many $t$ in our interval
+for which a finite positive coefficient limit times $t^j$ is an integer.
+When $K_j$ has finite limit and $M_j$ diverges, choose $y_j=(1-x_j)/2$
+using the limiting value of $x_j$. If both are finite, $K_j$ has limit
+zero, and the sum of the limiting fractional parts is strictly less
+than one.
+
+All choices have a neighborhood of positive limiting measure with
+the required strict inequalities. For coefficients tending to zero
+use directly that the underlying real numbers tend to zero from above,
+so no continuity of fractional part at an integer is needed.
+For $j\ge2$ we have $n/p^j=o(1)$ and the $x_j$ are bounded away
+from $1$ in this neighborhood. Hence the lower block has precisely
+the first carry and the upper block has none. By~\eqref{eq:carry}
+this gives $v_p(R)=-1$ on primes of total weight $\gg n$, as required.
+\end{proof}
+
+\section{Excluding small linear relations at arbitrary height}\label{s:rays}
+
+A short prime-factor argument extends the reach of
+Theorem~\ref{t:main} when the starts have a small linear relation.
+For positive integers $a,b$ write
+\[
+ W=W_{a,b}=\max_{1\le i,j\le k}|b(m+j)-a(n+i)|.
+\]
+It suffices to take the two opposite endpoint differences.
+
+\begin{prop}\label{p:strip}
+Fix $\delta>0$ and $0<\epsilon<1$. For all sufficiently large $k$,
+if $n\ge k^\delta$ and $R$ is an integer, then simultaneously for
+all positive integers $a,b$,
+\[
+ W_{a,b}>(1-\epsilon) k\log k .
+\]
+There is no height restriction on $m$.
+\end{prop}
+\begin{proof}
+Suppose this fails along a sequence with $k\to\infty$.
+Divide $a,b$ by their gcd, which only decreases $W$. Write
+$A=\max(a,b)$. Varying one index gives
+$A(k-1)\le 2W$, so $A=O(\log k)$. Thus
+$m\ll (n+k)\log k$ by taking $i=j=1$. Theorem~\ref{t:main}
+implies $\log n/\log k\to\infty$, since a subsequence with $n$
+polynomially bounded would have $m$ polynomially bounded too.
+
+
+Call $i$ matched if $a(n+i)=b(m+j)$ for some $j$, and let $U$ be
+the set of unmatched indices. Every prime dividing an unmatched term
+must divide some upper term, hence divides a nonzero difference of
+absolute value at most $W$. Therefore
+\begin{equation}\label{eq:unmatched}
+ |U|\log n\le\sum_{i\in U}\log(n+i)
+ \le \log(k!)+\pi(W)\log(n+k).
+\end{equation}
+Indeed, for each prime power $p^l\le n+k$, at most
+$\fl{k/p^l}+1$ lower terms are divisible by it. The floor terms contribute
+at most $\log(k!)$, and the extra units for each $p$ cost at most
+$\log(n+k)$.
+
+Pass to a subsequence on which $A$ is bounded or tends to infinity.
+For $a=b$ no matches are possible. Otherwise the steps between distinct
+matching pairs are multiples of $(b,a)$, hence at most
+$1+(k-1)/A$ indices are matched, with $A\ge2$.
+If there is a match and $A$ is bounded, $W\le(a+b)(k-1)=O(k)$, so
+\eqref{eq:unmatched} gives $|U|=o(k)$, contradicting
+$|U|\ge(k-1)/2$. In the remaining cases $|U|=(1-o(1))k$ whereas
+PNT gives $\pi(W)\le(1-\epsilon+o(1))k$. This again contradicts
+\eqref{eq:unmatched}.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{co:central}]
+In~\eqref{eq:center} we have $k=M-s$, $n=s$ and $m=k+2n$.
+Thus $W_{2,1}\le2k$ and $n\ge k^\epsilon$, so
+Proposition~\ref{p:strip} with parameters $\epsilon,1/2$ bounds $k$.
+For each fixed $k\ge2$ choose $i=1$, which is unmatched since it
+would require $j=2-k$. Reducing the upper product modulo $n+1$ shows that
+$n+1$ divides $\prod_{j=1}^k(k+j-2)=(2k-2)!/(k-2)!$, so
+$n$ is bounded. The case $s=M-1$ follows by cancellation.
+\end{proof}
+
+The same proposition applied with $a=b=1$ shows that in the adjacent
+case $m=n+k$, integer ratios with $n\to\infty$ require $k>n^A$
+eventually for every fixed $A>0$. Indeed $W_{1,1}<2k$ and $k$ must
+tend to infinity since $n+1$ divides $\prod_{j=1}^k(k+j-1)$.
+Only the necessary size of the length is asserted here.
+
+\section{Size of the integer ratio}
+
+\begin{proof}[Proof of Corollary~\ref{co:loss}]
+Consider any sequence with $R$ integral, $k\to\infty$, $m\le H(k)$
+and $R\le4^k$. Theorem~\ref{t:height} gives $n=o(k)$.
+Write $h=m-k\ge n$. Then
+\[
+ R=\frac{\binom{2k+h}{k}}{\binom{k+n}{n}},\qquad
+ \binom{2k+h}{k}
+ \ge \binom{2k}{k}\left(1+\frac{h}{2k}\right)^k
+ \ge \frac{4^k}{2k+1}\left(1+\frac{h}{2k}\right)^k.
+\]
+The first inequality compares each of the $k$ numerator factors.
+It follows that
+\[
+ k\log(1+h/(2k))\le\log(2k+1)+\log\binom{k+n}{n}=o(k),
+\]
+since $\log\binom{k+n}{n}\le n\log(e(k+n)/n)$ for $n>0$.
+
+Hence $h=o(k)$ and $m=O(k)$. By Theorem~\ref{t:main},
+$n+1=k^{o(1)}$, so the right side is at most $k^{o(1)}$.
+The left side is asymptotic to $h/2$ when $h>0$.
+This proves the bound for $h$ and the same estimates give
+$\log R\ge k\log 4-k^{o(1)}$. Finally, writing $d=m-n$,
+\[
+ \log 2\le\log R=\sum_{i=1}^k\log(1+d/(n+i))\le kd/(n+1)
+\]
+for each integer ratio. Thus $m<d(1+k/\log 2)$.
+\end{proof}
+
+\subsection*{Examples}
+For $n=0$, $m=k$ gives the central binomial coefficient. The following
+explicit examples illustrate how the carry test goes in the opposite
+direction. They are included for reproducibility. The density-one
+theorems cited in Section~1 yield larger shifts.
+
+\begin{prop}\label{p:lcm}
+If $n\ge1$ and $k$ is a multiple of $\lcm(1,\ldots,2n)$, then
+$R_k(n,k+2n)$ is an integer. In particular with $k$ equal to this
+least common multiple and $n\to\infty$,
+\[
+ \log R_k(n,k+2n)= k\log 4-\left(\tfrac12+o(1)\right)(\log k)^2 .
+\]
+\end{prop}
+
+\begin{proof}
+For $p^j\le2n$ we have $\fr{k/p^j}=0$. For $q=p^j>2n$, put
+$x=\fr{k/q}$, $z=n/q<1/2$. If $x+z\ge1$ then
+$\fr{(k+2n)/q}=x+2z-1$, so $x+\fr{(k+2n)/q}\ge1$.
+This proves divisibility by~\eqref{eq:carry}. For the stated choice
+$\log k\sim2n$ by PNT. Taking $M=k+n$ in~\eqref{eq:center}, the
+central term has logarithm $k\log 4+O(n+\log k)$ by Stirling's formula,
+and $\log\binom{k+2n}{n}=n\log k+O(n\log(n+1))$.
+\end{proof}
+
+\section*{Verification scope}
+
+The \href{\repo}{GitHub repository} contains the paper source, Lean
+proofs, arithmetic tests and reproduction instructions.
+The formal proofs check Lemma~\ref{l:two}, including its first-level
+carry consequence, and the passage from a first lower carry with no
+upper carries to divisibility of the reduced denominator. They also
+prove the divisibility in Proposition~\ref{p:lcm} and construct a
+witness with integer ratio at least two. The distribution results,
+selection of the simultaneous phases, asymptotics and the resulting
+global bounds use the written proofs here.
+The finite tests compare carries with direct arithmetic. They play
+no role in the limiting arguments.
+
+\paragraph{Acknowledgments.}
+Javi Lopez used OpenAI Codex extensively in the research, proofs,
+formalization, checks and writing. A separate investigation with
+Claude of the case $N=4$ motivated the work on this problem.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{EGRS}
+P. Erd\H os, R. L. Graham, I. Z. Ruzsa and E. G. Straus,
+\href{https://combinatorica.hu/~p_erdos/1975-27.pdf}{On the prime factors of $\binom{2n}{n}$},
+\emph{Math. Comp.} 29 (1975), 83--92.
+\bibitem{ES}
+P. Erd\H os and E. G. Straus,
+\href{https://combinatorica.hu/~p_erdos/1977-18.pdf}{On products of consecutive integers},
+1977, Sections 2--3.
+\bibitem{GK}
+S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums},
+London Math. Soc. Lecture Note Series 126, Cambridge University Press, 1991.
+\bibitem{Jasper}
+E. Jasper, AI-assisted research,
+\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/ccee26eba1fc225756c85f2cda4c8963e2e5e6d1/lengths/part64/Separating-Primes.tex}{A common set of separating primes},
+Part LXIV, addendum, 14 December 2026. See also
+\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/9ddc2518f8d561445e0003fd41259d9c7b0a7476/literature/Vinogradov-Korobov-Gap.tex}{the gap estimate of 12 December}.
+\bibitem{Pomerance}
+C. Pomerance,
+\href{https://math.colgate.edu/~integers/aa47/aa47.pdf}{Remarks on the middle binomial coefficient},
+\emph{Integers} 26 (2026), A47.
+\bibitem{Nat}
+N. Sothanaphan,
+\href{https://arxiv.org/abs/2601.07421v5}{Resolution of Erd\H os Problem \#728:
+a writeup of Aristotle's Lean proof}, arXiv:2601.07421v5, 2026.
+
+\bibitem{Suzuki}
+Y. Suzuki,
+\href{https://arxiv.org/abs/1811.02556v2}{On error term estimates \`a la Walfisz for mean values of arithmetic functions},
+arXiv:1811.02556v2, 2018.
+\bibitem{WS}
+WSGMReallyAi, \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/222e7da68430b9c353e855daa64b6eb198134284/notes/erdos677-sums.md}{Note on Erd\H os \#677 using six cosine sums}
+(in Chinese), Sections 1--3, December 2026.
+\bibitem{Yu}
+Y. Yu,
+\href{https://aixiv.online/abs/2612.01971}{Superpolynomial gap bounds for Erd\H os Problem 686},
+aiXiv:2612.01971, 3 December 2026.
+\end{thebibliography}
+\end{document}
