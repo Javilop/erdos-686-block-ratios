@@ -2,7 +2,9 @@
 
 [Paper](paper.pdf) · [Lean 4](formal) · [Arithmetic tests](checks/carries.py) · [Public verification](https://github.com/Javilop/erdos-686-block-ratios/actions/workflows/check.yml) · [Erdős #686](https://www.erdosproblems.com/686)
 
-**Javi Lopez · 23 December 2026 · Partial result**
+**Javi Lopez · 23 December 2026 · Denominator bounds**
+
+**Prior work.** [ZeHua Lu, Theorem 1 (22 December 2026)](https://zenodo.org/records/25519038) gives a negative answer to the original question. See [Lu's Lean statements](https://github.com/ZEHUALU22/mathematics-research/blob/e26e46022572b1e6081d1c3fcb0303a93d725470/number-theory/erdos-686/Erdos686/BlockATG/src/BlockATG/Erdos686.lean#L35-L45). I learned of that preprint after posting this note. This repository concerns denominators in a restricted parameter range and makes no claim to have resolved #686.
 
 Let $P_k(u)=(u+1)\cdots(u+k)$, with $k\ge 2$, $n\ge 0$ and $m\ge n+k$ integers. The original question asks whether every integer $N\ge 2$ is a ratio $R=P_k(m)/P_k(n)$. This work restricts possible representations.
 
